@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeutschWerkstatt – Modersmålsundervisning Tyska</title>
+<style>
+:root{
+  --bg:#eef3fb;
+  --bg2:#f8fbff;
+  --glass:rgba(255,255,255,.72);
+  --glass-strong:rgba(255,255,255,.9);
+  --text:#132238;
+  --muted:#6f7b8f;
+  --primary:#5b6cff;
+  --primary2:#8c52ff;
+  --accent:#13b6a5;
+  --accent2:#ffb547;
+  --danger:#ef5b5b;
+  --line:rgba(126,144,172,.18);
+  --shadow:0 18px 60px rgba(62,82,120,.14);
+  --shadow-soft:0 8px 30px rgba(62,82,120,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 12% 12%, rgba(91,108,255,.16), transparent 28%),
+    radial-gradient(circle at 88% 18%, rgba(140,82,255,.14), transparent 25%),
+    radial-gradient(circle at 70% 78%, rgba(19,182,165,.10), transparent 24%),
+    linear-gradient(180deg,var(--bg2),var(--bg));
+}
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.16),transparent 48%);
+}
+header{
+  max-width:1180px;
+  margin:18px auto 0;
+  padding:18px 20px;
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:26px;
+  background:linear-gradient(135deg,rgba(21,33,58,.94),rgba(73,69,164,.94));
+  color:white;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+header::after{
+  content:"";
+  position:absolute;
+  width:280px;height:280px;border-radius:50%;
+  right:-80px;top:-140px;
+  background:radial-gradient(circle,rgba(255,255,255,.23),transparent 66%);
+}
+header h1{
+  margin:0;
+  font-size:clamp(1.8rem,4vw,2.7rem);
+  letter-spacing:-.04em;
+  position:relative;z-index:1
+}
+header p{
+  margin:6px 0 0;
+  color:rgba(255,255,255,.82);
+  position:relative;z-index:1
+}
+.topbar{
+  display:flex;gap:10px;flex-wrap:wrap;
+  margin-top:18px;
+  position:relative;z-index:1
+}
+.pill{
+  padding:9px 13px;
+  border-radius:999px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+main{
+  max-width:1180px;
+  margin:20px auto 0;
+  padding:0 16px 44px
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:16px
+}
+.card{
+  background:var(--glass);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.72);
+  border-radius:24px;
+  padding:20px;
+  box-shadow:var(--shadow-soft);
+}
+.navcard{
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  min-height:176px;
+  transition:transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+.navcard::before{
+  content:"";
+  position:absolute;
+  inset:auto -30% -55% auto;
+  width:160px;height:160px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(91,108,255,.12),rgba(140,82,255,.05));
+  transition:.28s;
+}
+.navcard:hover{
+  transform:translateY(-6px);
+  box-shadow:0 22px 44px rgba(62,82,120,.16);
+  border-color:rgba(91,108,255,.22)
+}
+.navcard:hover::before{transform:scale(1.2)}
+.icon{
+  width:56px;height:56px;border-radius:18px;
+  display:grid;place-items:center;
+  font-size:1.8rem;
+  background:linear-gradient(135deg,#eef1ff,#f4edff);
+  box-shadow:inset 0 0 0 1px rgba(91,108,255,.06);
+  margin-bottom:14px
+}
+h2,h3{margin-top:0;letter-spacing:-.025em}
+h2{font-size:clamp(1.45rem,2.4vw,2rem)}
+h3{font-size:1.08rem}
+p{line-height:1.6}
+.small{font-size:.91rem;color:var(--muted)}
+button{
+  border:none;
+  border-radius:14px;
+  padding:11px 15px;
+  font-weight:800;
+  cursor:pointer;
+  color:white;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  box-shadow:0 8px 20px rgba(91,108,255,.22);
+  transition:transform .16s ease, box-shadow .16s ease, opacity .16s ease;
+}
+button:hover{transform:translateY(-1px);box-shadow:0 11px 26px rgba(91,108,255,.28)}
+button.secondary{
+  color:#25324a;
+  background:rgba(255,255,255,.85);
+  border:1px solid rgba(126,144,172,.16);
+  box-shadow:none
+}
+button.good{background:linear-gradient(135deg,#0cb59e,#1b8f89)}
+button.warn{background:linear-gradient(135deg,#ffad32,#ef8b1e)}
+button.danger{background:linear-gradient(135deg,#ff6c6c,#df4343)}
+button:disabled{opacity:.55;cursor:not-allowed}
+input,select,textarea{
+  width:100%;
+  padding:12px 13px;
+  border:1px solid rgba(126,144,172,.22);
+  border-radius:14px;
+  font:inherit;
+  color:var(--text);
+  background:rgba(255,255,255,.86);
+  outline:none;
+  transition:border-color .2s, box-shadow .2s
+}
+input:focus,select:focus,textarea:focus{
+  border-color:rgba(91,108,255,.56);
+  box-shadow:0 0 0 4px rgba(91,108,255,.09)
+}
+label{font-weight:800;display:block;margin:12px 0 6px}
+.hidden{display:none}
+.section-title{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap
+}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hero{
+  display:grid;
+  grid-template-columns:1.35fr .65fr;
+  gap:16px;
+  align-items:stretch;
+  margin-bottom:20px
+}
+.hero .card:first-child{
+  background:
+    radial-gradient(circle at 90% 12%,rgba(91,108,255,.13),transparent 28%),
+    var(--glass-strong)
+}
+.emoji{
+  font-size:4rem;
+  text-align:center;
+  filter:drop-shadow(0 10px 20px rgba(91,108,255,.18))
+}
+.levels{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px
+}
+.level-card{
+  padding:17px;
+  border-radius:20px;
+  border:1px solid rgba(126,144,172,.15);
+  cursor:pointer;
+  background:rgba(255,255,255,.72);
+  box-shadow:0 8px 20px rgba(62,82,120,.08);
+  transition:.22s ease;
+}
+.level-card:hover{transform:translateY(-3px)}
+.level-card.active{
+  border-color:rgba(91,108,255,.38);
+  background:linear-gradient(135deg,rgba(91,108,255,.10),rgba(140,82,255,.08));
+  box-shadow:0 12px 28px rgba(91,108,255,.13)
+}
+.level-card .big{font-size:2rem;margin-bottom:8px}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:6px 9px;
+  border-radius:999px;
+  font-size:.8rem;
+  margin:3px 4px 3px 0;
+  background:linear-gradient(135deg,#eef1ff,#f6efff);
+  color:#4c4ca6;
+  border:1px solid rgba(91,108,255,.08)
+}
+.progress{
+  height:12px;
+  background:rgba(117,134,160,.13);
+  border-radius:999px;
+  overflow:hidden
+}
+.progress>span{
+  display:block;height:100%;
+  background:linear-gradient(90deg,var(--primary),var(--primary2),var(--accent));
+  border-radius:999px
+}
+.question{
+  font-size:1.25rem;
+  font-weight:900;
+  margin:20px 0 14px
+}
+.answers{display:grid;gap:10px}
+.answer{
+  background:rgba(255,255,255,.9);
+  color:#283754;
+  text-align:left;
+  border:1px solid rgba(126,144,172,.15);
+  box-shadow:none
+}
+.answer:hover{
+  background:#f7f8ff;
+  border-color:rgba(91,108,255,.25)
+}
+.answer.correct{
+  background:#eafaf5;
+  color:#14745d;
+  border-color:#9fe0cd
+}
+.answer.wrong{
+  background:#fff0f0;
+  color:#a64242;
+  border-color:#ffc2c2
+}
+.stat{
+  font-size:2rem;
+  font-weight:950;
+  letter-spacing:-.04em
+}
+.lesson{margin-top:18px}
+.notice{
+  background:linear-gradient(135deg,#fff7db,#fff1c3);
+  border:1px solid rgba(245,158,11,.22);
+  padding:14px;
+  border-radius:16px;
+  color:#76531d
+}
+table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  overflow:hidden;
+  background:rgba(255,255,255,.55);
+  border-radius:16px
+}
+th,td{
+  padding:11px 12px;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+  vertical-align:top
+}
+th{font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+@media(max-width:900px){
+  header{margin:12px 12px 0}
+  .hero{grid-template-columns:1fr}
+  .levels{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .row{grid-template-columns:1fr}
+  main{padding-inline:12px}
+  .card{border-radius:20px}
+  header{border-radius:22px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>🇩🇪 DeutschWerkstatt <span style="font-size:.45em;font-weight:700;opacity:.7;vertical-align:middle">MODERN</span></h1>
+  <p>Modersmålsundervisning i tyska • svenska som grundspråk</p><div style="margin-top:9px;font-size:.84rem;opacity:.82">● Interaktivt läge aktivt</div>
+  <div class="topbar">
+    <div class="pill">🎓 Årskurs: <span id="gradeDisplay">1–3</span></div>
+    <div class="pill">⭐ XP: <span id="xp">0</span></div>
+    <div class="pill">🔥 Streak: <span id="streak">0</span> dagar</div>
+    <div class="pill">🏅 Nivå: <span id="level">1</span></div>
+  </div>
+</header>
+
+<main>
+<section id="home">
+  <div class="hero">
+    <div class="card">
+      <h2>Välj nivå</h2>
+      <p class="small">Innehåll och svårighetsgrad anpassas efter elevens ålder.</p>
+      <div class="levels">
+        <div class="level-card active" data-grade="1-3" onclick="setGrade('1-3')">
+          <div class="big">🌱</div><h3>Åk 1–3</h3>
+          <p>Grundord, enkla meningar, bilder, familj, färger och vardag.</p>
+        </div>
+        <div class="level-card" data-grade="4-6" onclick="setGrade('4-6')">
+          <div class="big">🚀</div><h3>Åk 4–6</h3>
+          <p>Större ordförråd, tempus, läsning, skrivning och vardagstexter.</p>
+        </div>
+        <div class="level-card" data-grade="7-9" onclick="setGrade('7-9')">
+          <div class="big">🎯</div><h3>Åk 7–9</h3>
+          <p>Mer avancerad grammatik, läsförståelse, kultur och egna texter.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="emoji">📚</div>
+      <h3 id="gradeHeadline">Åk 1–3</h3>
+      <p id="gradeDescription">Lekfull start med vanliga ord, enkla meningar och tydlig repetition.</p>
+      <div id="gradeTags"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px;background:linear-gradient(135deg,rgba(91,108,255,.10),rgba(19,182,165,.08))">
+    <div class="section-title">
+      <div>
+        <h3 style="margin-bottom:4px">📦 Fullmatad övningsbank</h3>
+        <div class="small">Hundratals uppgifter inom ordförråd, grammatik, meningsbyggnad, översättning, lucktexter, quiz och läsförståelse.</div>
+      </div>
+      <span class="badge">600+ möjliga uppgifter</span>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <div>
+      <h2>Träna tyska</h2>
+      <p class="small">Välj ett område. Resultaten sparas lokalt på enheten.</p>
+    </div>
+    <button class="secondary" onclick="openSection('teacher')">👩‍🏫 Lärarläge</button>
+  </div>
+
+  <div class="grid">
+    <div class="card navcard" onclick="startModule('vocab')"><div class="icon">🧠</div><h3>Ordförråd</h3><p>Ord och uttryck för rätt årskurs.</p></div>
+    <div class="card navcard" onclick="startModule('grammar')"><div class="icon">🧩</div><h3>Grammatik</h3><p>Från enkla former till kasus och tempus.</p></div>
+    <div class="card navcard" onclick="startModule('sentences')"><div class="icon">🧱</div><h3>Meningsbyggnad</h3><p>Ordföljd och meningsmönster.</p></div>
+    <div class="card navcard" onclick="startModule('translation')"><div class="icon">🔁</div><h3>Översättning</h3><p>Svenska ↔ tyska.</p></div>
+    <div class="card navcard" onclick="startModule('cloze')"><div class="icon">✍️</div><h3>Fyll i luckan</h3><p>Ord, verb och grammatik i kontext.</p></div>
+    <div class="card navcard" onclick="startModule('quiz')"><div class="icon">🏆</div><h3>Quiz</h3><p>Blandade frågor med XP.</p></div>
+    <div class="card navcard" onclick="openReading()"><div class="icon">📖</div><h3>Läsförståelse</h3><p>Texter anpassade till vald nivå.</p></div>
+    <div class="card navcard" onclick="openSection('stats')"><div class="icon">📊</div><h3>Min utveckling</h3><p>XP, träffsäkerhet och framsteg.</p></div>
+  </div>
+</section>
+
+<section id="practice" class="hidden lesson">
+  <div class="card">
+    <div class="section-title">
+      <div><h2 id="moduleTitle">Övning</h2><div class="small" id="practiceGrade"></div></div>
+      <button class="secondary" onclick="goHome()">← Tillbaka</button>
+    </div>
+    <div class="progress"><span id="progressBar" style="width:0%"></span></div>
+    <p class="small" id="counter"></p>
+    <div id="questionBox"></div>
+  </div>
+</section>
+
+<section id="reading" class="hidden lesson">
+  <div class="card">
+    <div class="section-title">
+      <div><h2>📖 Läsförståelse</h2><div class="small" id="readingGrade"></div></div>
+      <button class="secondary" onclick="goHome()">← Tillbaka</button>
+    </div>
+    <div id="readingContent"></div>
+  </div>
+</section>
+
+<section id="stats" class="hidden lesson">
+  <div class="card">
+    <div class="section-title"><h2>📊 Min utveckling</h2><button class="secondary" onclick="goHome()">← Tillbaka</button></div>
+    <div class="grid">
+      <div class="card"><div class="stat" id="statXp">0</div><div class="small">XP totalt</div></div>
+      <div class="card"><div class="stat" id="statCorrect">0</div><div class="small">Rätta svar</div></div>
+      <div class="card"><div class="stat" id="statAttempts">0</div><div class="small">Besvarade frågor</div></div>
+      <div class="card"><div class="stat" id="statRate">0%</div><div class="small">Träffsäkerhet</div></div>
+    </div>
+    <h3>Framsteg till nästa nivå</h3>
+    <div class="progress"><span id="overallProgress" style="width:0%"></span></div>
+    <p class="small">Varje 100 XP ger en ny nivå.</p>
+    <div id="earnedBadges"></div>
+  </div>
+</section>
+
+<section id="teacher" class="hidden lesson">
+  <div class="card">
+    <div class="section-title"><h2>👩‍🏫 Lärarläge</h2><button class="secondary" onclick="goHome()">← Tillbaka</button></div>
+    <div class="notice">
+      Här kan läraren skapa egna frågor för en viss årskurs. Allt sparas endast i webbläsaren.
+    </div>
+    <div class="row">
+      <div>
+        <label>Årskurs</label>
+        <select id="customGrade">
+          <option value="1-3">Åk 1–3</option>
+          <option value="4-6">Åk 4–6</option>
+          <option value="7-9">Åk 7–9</option>
+        </select>
+      </div>
+      <div>
+        <label>Typ</label>
+        <select id="customType">
+          <option value="vocab">Ordförråd</option>
+          <option value="grammar">Grammatik</option>
+          <option value="sentences">Meningsbyggnad</option>
+          <option value="translation">Översättning</option>
+          <option value="cloze">Fyll i luckan</option>
+          <option value="quiz">Quiz</option>
+        </select>
+      </div>
+    </div>
+    <label>Fråga</label>
+    <input id="customQ" placeholder="Exempel: Vad betyder 'der Tisch'?">
+    <label>Rätt svar</label>
+    <input id="customA" placeholder="bordet">
+    <label>Fel svar, separerade med kommatecken</label>
+    <input id="customWrong" placeholder="stolen, fönstret, dörren">
+    <br><br>
+    <button onclick="addCustom()">Spara fråga</button>
+    <button class="warn" onclick="resetCustom()">Radera alla egna frågor</button>
+    <p id="teacherMsg"></p>
+
+    <h3>Egna frågor</h3>
+    <div id="customList"></div>
+  </div>
+</section>
+</main>
+
+<script>
+const descriptions = {
+  "1-3": {
+    headline:"Åk 1–3",
+    desc:"Lekfull start med vanliga ord, enkla meningar och tydlig repetition.",
+    tags:["familj","färger","djur","skola","enkla verb"]
+  },
+  "4-6": {
+    headline:"Åk 4–6",
+    desc:"Mer språkproduktion, vardagliga texter, tempus och större ordförråd.",
+    tags:["perfekt","vardag","fritid","läsning","skrivning"]
+  },
+  "7-9": {
+    headline:"Åk 7–9",
+    desc:"Fördjupning i grammatik, kultur, läsförståelse och självständigt språk.",
+    tags:["kasus","bisatser","kultur","argumentation","textproduktion"]
+  }
+};
+
+const data = {
+"1-3":{
+  vocab:[
+    {q:"Vad betyder „der Hund“?",a:"hunden",wrong:["katten","hästen","fågeln"]},
+    {q:"Vad betyder „rot“?",a:"röd",wrong:["blå","grön","gul"]},
+    {q:"Vad betyder „die Mutter“?",a:"mamman",wrong:["pappan","systern","brodern"]},
+    {q:"Vad betyder „die Schule“?",a:"skolan",wrong:["huset","affären","parken"]},
+    {q:"Vad betyder „das Buch“?",a:"boken",wrong:["pennan","bordet","väskan"]}
+  ],
+  grammar:[
+    {q:"Välj rätt: Ich ___ Lena.",a:"bin",wrong:["bist","ist","sind"]},
+    {q:"Välj rätt artikel: ___ Hund",a:"der",wrong:["die","das","den"]},
+    {q:"Välj rätt: Wir ___ Deutsch.",a:"lernen",wrong:["lernt","lerne","lernst"]}
+  ],
+  sentences:[
+    {q:"Vilken mening är rätt?",a:"Ich heiße Anna.",wrong:["Ich Anna heiße.","Heiße ich Anna.","Anna ich heiße."]},
+    {q:"Vilken mening är rätt?",a:"Das ist mein Bruder.",wrong:["Das mein Bruder ist.","Mein Bruder das ist.","Ist das mein Bruder."]}
+  ],
+  translation:[
+    {q:"Översätt: Jag heter Max.",a:"Ich heiße Max.",wrong:["Ich bin Max heißt.","Ich heißen Max.","Max heiße ich bin."]},
+    {q:"Översätt: Det är min katt.",a:"Das ist meine Katze.",wrong:["Das sind meine Katze.","Das meine Katze ist.","Ich habe Katze."]}
+  ],
+  cloze:[
+    {q:"Ich ___ acht Jahre alt.",a:"bin",wrong:["bist","ist","seid"]},
+    {q:"Das ___ mein Buch.",a:"ist",wrong:["bin","sind","habt"]}
+  ],
+  quiz:[
+    {q:"Vad heter 'tack' på tyska?",a:"Danke",wrong:["Bitte","Hallo","Tschüss"]},
+    {q:"Vilket ord betyder 'blå'?",a:"blau",wrong:["rot","grün","gelb"]}
+  ]
+},
+"4-6":{
+  vocab:[
+    {q:"Vad betyder „das Wochenende“?",a:"helgen",wrong:["veckan","morgonen","året"]},
+    {q:"Vad betyder „freundlich“?",a:"vänlig",wrong:["trött","dyr","snabb"]},
+    {q:"Vad betyder „die Hausaufgaben“?",a:"läxorna",wrong:["rasterna","lektionerna","betygen"]},
+    {q:"Vad betyder „schwimmen“?",a:"simma",wrong:["springa","läsa","sjunga"]}
+  ],
+  grammar:[
+    {q:"Välj rätt verbform: Er ___ Fußball.",a:"spielt",wrong:["spielen","spiele","spielst"]},
+    {q:"Vilket är korrekt perfekt?",a:"Ich habe Fußball gespielt.",wrong:["Ich bin Fußball gespielt.","Ich habe Fußball spielen.","Ich gespielt Fußball habe."]},
+    {q:"Välj rätt: Wir fahren ___ Berlin.",a:"nach",wrong:["zu","bei","aus"]}
+  ],
+  sentences:[
+    {q:"Vilken mening har rätt ordföljd?",a:"Heute gehe ich in die Schule.",wrong:["Heute ich gehe in die Schule.","Ich heute in die Schule gehe.","Gehe heute ich in die Schule."]},
+    {q:"Vilken mening är korrekt?",a:"Am Wochenende spiele ich Fußball.",wrong:["Am Wochenende ich spiele Fußball.","Ich Fußball spiele am Wochenende.","Spiele ich am Wochenende Fußball."]}
+  ],
+  translation:[
+    {q:"Översätt: Jag bor i Sverige.",a:"Ich wohne in Schweden.",wrong:["Ich wohnt in Schweden.","Ich lebe nach Schweden.","Ich bin wohnen in Schweden."]},
+    {q:"Översätt: Vi åt pizza igår.",a:"Wir haben gestern Pizza gegessen.",wrong:["Wir sind Pizza gegessen.","Wir essen gestern Pizza.","Wir haben gestern Pizza essen."]}
+  ],
+  cloze:[
+    {q:"Gestern ___ ich meine Oma besucht.",a:"habe",wrong:["bin","hat","haben"]},
+    {q:"Meine Schwester ___ gern Musik.",a:"hört",wrong:["hören","hörst","höre"]}
+  ],
+  quiz:[
+    {q:"Vilken stad är Tysklands huvudstad?",a:"Berlin",wrong:["Hamburg","München","Köln"]},
+    {q:"Vad betyder 'Guten Appetit'?",a:"Smaklig måltid",wrong:["God morgon","God natt","Välkommen"]}
+  ]
+},
+"7-9":{
+  vocab:[
+    {q:"Vad betyder „die Umwelt“?",a:"miljön",wrong:["utbildningen","ekonomin","hälsan"]},
+    {q:"Vad betyder „die Meinung“?",a:"åsikten",wrong:["frågan","lösningen","berättelsen"]},
+    {q:"Vad betyder „sich entscheiden“?",a:"bestämma sig",wrong:["minnas","förklara","förbjuda"]},
+    {q:"Vad betyder „zuverlässig“?",a:"pålitlig",wrong:["farlig","tillfällig","nyfiken"]}
+  ],
+  grammar:[
+    {q:"Välj rätt ackusativ: Ich sehe ___ Mann.",a:"den",wrong:["der","dem","des"]},
+    {q:"Välj rätt dativ: Ich helfe ___ Frau.",a:"der",wrong:["die","den","das"]},
+    {q:"Vilken bisats är korrekt?",a:"..., weil ich keine Zeit habe.",wrong:["..., weil ich habe keine Zeit.","..., weil habe ich keine Zeit.","..., weil keine Zeit ich habe."]},
+    {q:"Välj rätt perfekt: Er ___ nach Berlin gefahren.",a:"ist",wrong:["hat","wird","war"]}
+  ],
+  sentences:[
+    {q:"Vilken mening är korrekt?",a:"Wenn ich Zeit habe, treffe ich meine Freunde.",wrong:["Wenn ich habe Zeit, treffe ich meine Freunde.","Wenn ich Zeit habe, ich treffe meine Freunde.","Ich wenn Zeit habe treffe meine Freunde."]},
+    {q:"Vilken mening är bäst formulerad?",a:"Meiner Meinung nach ist Sport wichtig.",wrong:["Meine Meinung Sport ist wichtig.","Nach meiner Meinung Sport wichtig ist.","Meiner Meinung ist Sport nach wichtig."]}
+  ],
+  translation:[
+    {q:"Översätt: Eftersom jag är trött går jag hem.",a:"Weil ich müde bin, gehe ich nach Hause.",wrong:["Weil ich bin müde, gehe ich nach Hause.","Ich gehe weil müde nach Hause.","Weil müde ich bin, ich gehe nach Hause."]},
+    {q:"Översätt: Jag skulle gärna vilja resa till Tyskland.",a:"Ich würde gern nach Deutschland reisen.",wrong:["Ich werde gern Deutschland reisen.","Ich möchte gern zu Deutschland gereist.","Ich würde Deutschland gern fährt."]}
+  ],
+  cloze:[
+    {q:"Ich interessiere mich ___ Geschichte.",a:"für",wrong:["mit","bei","nach"]},
+    {q:"Obwohl es regnet, ___ wir spazieren.",a:"gehen",wrong:["geht","gehe","gegangen"]}
+  ],
+  quiz:[
+    {q:"Vad hette muren som delade Berlin fram till 1989?",a:"Berliner Mauer",wrong:["Deutsche Wand","Brandenburger Mauer","Ostwall"]},
+    {q:"Vilket land gränsar INTE till Tyskland?",a:"Spanien",wrong:["Polen","Danmark","Österrike"]}
+  ]
+}
+};
+
+const readings = {
+"1-3":{
+  title:"Meine Familie",
+  text:"Ich heiße Mia. Ich bin neun Jahre alt. Ich habe einen Bruder. Er heißt Leo. Wir haben eine Katze. Sie heißt Luna. Am Sonntag spielen wir zusammen im Garten.",
+  questions:[
+    {q:"Wie alt ist Mia?", options:["Neun Jahre","Sieben Jahre","Elf Jahre"], a:"Neun Jahre"},
+    {q:"Wie heißt die Katze?", options:["Luna","Mia","Leo"], a:"Luna"}
+  ]
+},
+"4-6":{
+  title:"Ein Samstag in Göteborg",
+  text:"Am Samstag fährt Lena mit ihrer Familie nach Göteborg. Zuerst besuchen sie den Fischmarkt. Danach gehen sie in ein Café und trinken heiße Schokolade. Am Nachmittag kauft Lena ein Buch auf Deutsch. Am Abend fährt die Familie wieder nach Hause.",
+  questions:[
+    {q:"Wohin fährt Lena?",options:["Nach Göteborg","Nach Malmö","Nach Berlin"],a:"Nach Göteborg"},
+    {q:"Was kauft Lena?",options:["Ein Buch","Eine Jacke","Ein Fahrrad"],a:"Ein Buch"}
+  ]
+},
+"7-9":{
+  title:"Jugendliche und Freizeit",
+  text:"Viele Jugendliche verbringen einen großen Teil ihrer Freizeit online. Gleichzeitig bleiben Sport, Freunde und Musik wichtig. Einige nutzen soziale Medien, um sich zu informieren oder kreativ zu sein. Andere finden, dass zu viel Bildschirmzeit stressig sein kann. Deshalb versuchen manche, ihr Handy am Abend bewusst wegzulegen.",
+  questions:[
+    {q:"Wofür nutzen einige Jugendliche soziale Medien?",options:["Um sich zu informieren oder kreativ zu sein","Nur für Hausaufgaben","Nur für Sport"],a:"Um sich zu informieren oder kreativ zu sein"},
+    {q:"Warum legen manche ihr Handy am Abend weg?",options:["Weil zu viel Bildschirmzeit stressig sein kann","Weil Handys abends verboten sind","Weil das Internet nicht funktioniert"],a:"Weil zu viel Bildschirmzeit stressig sein kann"}
+  ]
+}
+};
+
+
+/* ===== EXTRA INNEHÅLLSBANK: hundratals övningar ===== */
+function addMany(grade, type, items){ data[grade][type].push(...items); }
+
+function vocabItems(pairs){
+  const meanings = pairs.map(x=>x[1]);
+  return pairs.map(([de,sv],i)=>{
+    const wrong=[];
+    for(let k=1; wrong.length<3 && k<pairs.length+2; k++){
+      const cand=meanings[(i+k*3)%meanings.length];
+      if(cand!==sv && !wrong.includes(cand)) wrong.push(cand);
+    }
+    return {q:`Vad betyder „${de}“?`,a:sv,wrong};
+  });
+}
+
+/* ÅK 1–3: vardagsnära basord */
+addMany("1-3","vocab",vocabItems([
+["der Vater","pappan"],["die Schwester","systern"],["der Bruder","brodern"],["die Oma","mormorn/farmorn"],
+["der Opa","morfarn/farfarn"],["das Kind","barnet"],["die Familie","familjen"],["das Haus","huset"],
+["das Zimmer","rummet"],["die Tür","dörren"],["das Fenster","fönstret"],["der Tisch","bordet"],
+["der Stuhl","stolen"],["das Bett","sängen"],["die Lampe","lampan"],["der Garten","trädgården"],
+["die Katze","katten"],["der Vogel","fågeln"],["das Pferd","hästen"],["der Fisch","fisken"],
+["die Maus","musen"],["der Hase","haren"],["die Kuh","kon"],["das Schwein","grisen"],
+["der Apfel","äpplet"],["die Banane","bananen"],["das Brot","brödet"],["die Milch","mjölken"],
+["das Wasser","vattnet"],["der Käse","osten"],["die Kartoffel","potatisen"],["die Tomate","tomaten"],
+["der Bleistift","blyertspennan"],["der Radiergummi","suddgummit"],["das Heft","häftet"],["die Tasche","väskan"],
+["der Lehrer","läraren"],["die Lehrerin","lärarinnan"],["der Schüler","eleven"],["die Pause","rasten"],
+["eins","ett"],["zwei","två"],["drei","tre"],["vier","fyra"],["fünf","fem"],["sechs","sex"],
+["sieben","sju"],["acht","åtta"],["neun","nio"],["zehn","tio"],
+["grün","grön"],["gelb","gul"],["schwarz","svart"],["weiß","vit"],["braun","brun"],["orange","orange"],
+["groß","stor"],["klein","liten"],["gut","bra"],["schlecht","dålig"],["warm","varm"],["kalt","kall"],
+["essen","äta"],["trinken","dricka"],["spielen","leka/spela"],["lesen","läsa"],["schreiben","skriva"],["malen","rita/måla"],
+["gehen","gå"],["kommen","komma"],["schlafen","sova"],["singen","sjunga"]
+]));
+
+addMany("1-3","grammar",[
+{q:"Välj rätt: Du ___ mein Freund.",a:"bist",wrong:["bin","ist","sind"]},
+{q:"Välj rätt: Er ___ zehn Jahre alt.",a:"ist",wrong:["bin","bist","seid"]},
+{q:"Välj rätt: Wir ___ müde.",a:"sind",wrong:["ist","bist","bin"]},
+{q:"Välj rätt artikel: ___ Katze",a:"die",wrong:["der","das","den"]},
+{q:"Välj rätt artikel: ___ Buch",a:"das",wrong:["der","die","den"]},
+{q:"Välj rätt artikel: ___ Vater",a:"der",wrong:["die","das","den"]},
+{q:"Välj rätt: Ich ___ einen Hund.",a:"habe",wrong:["hat","hast","haben"]},
+{q:"Välj rätt: Du ___ eine Katze.",a:"hast",wrong:["habe","hat","haben"]},
+{q:"Välj rätt: Mia ___ ein Buch.",a:"hat",wrong:["habe","hast","haben"]},
+{q:"Välj rätt: Wir ___ zwei Brüder.",a:"haben",wrong:["habe","hast","hat"]},
+{q:"Välj plural: das Buch – die ___",a:"Bücher",wrong:["Buche","Buchs","Buches"]},
+{q:"Välj plural: der Hund – die ___",a:"Hunde",wrong:["Hunden","Hünder","Hunds"]},
+{q:"Välj rätt: Ich ___ gern.",a:"lese",wrong:["liest","lesen","lest"]},
+{q:"Välj rätt: Du ___ gern.",a:"spielst",wrong:["spiele","spielt","spielen"]},
+{q:"Välj rätt: Er ___ Wasser.",a:"trinkt",wrong:["trinke","trinkst","trinken"]},
+{q:"Vilket ord passar? Das ist ___ Mutter.",a:"meine",wrong:["mein","meiner","meinen"]},
+{q:"Vilket ord passar? Das ist ___ Vater.",a:"mein",wrong:["meine","meinen","meiner"]},
+{q:"Välj rätt frågeord: ___ heißt du?",a:"Wie",wrong:["Wo","Was","Wer"]},
+{q:"Välj rätt frågeord: ___ wohnst du?",a:"Wo",wrong:["Wie","Was","Wann"]},
+{q:"Välj rätt frågeord: ___ ist das?",a:"Was",wrong:["Wo","Wie","Wann"]}
+]);
+
+addMany("1-3","sentences",[
+{q:"Vilken mening är rätt?",a:"Ich habe eine Katze.",wrong:["Ich eine Katze habe.","Habe ich eine Katze.","Ich Katze habe eine."]},
+{q:"Vilken mening är rätt?",a:"Wir spielen im Garten.",wrong:["Wir im Garten spielen.","Spielen wir im Garten.","Im Garten wir spielen."]},
+{q:"Vilken mening är rätt?",a:"Meine Mutter heißt Anna.",wrong:["Meine Mutter Anna heißt.","Heißt meine Mutter Anna.","Anna meine Mutter heißt."]},
+{q:"Vilken mening är rätt?",a:"Der Hund ist groß.",wrong:["Der Hund groß ist.","Ist der Hund groß.","Groß der Hund ist."]},
+{q:"Vilken mening är rätt?",a:"Ich trinke Milch.",wrong:["Ich Milch trinke.","Trinke ich Milch.","Milch ich trinke."]},
+{q:"Vilken mening är rätt?",a:"Am Montag gehe ich zur Schule.",wrong:["Am Montag ich gehe zur Schule.","Ich am Montag zur Schule gehe.","Gehe am Montag ich zur Schule."]},
+{q:"Vilken mening är rätt?",a:"Das Buch ist blau.",wrong:["Das Buch blau ist.","Blau das Buch ist.","Ist blau das Buch."]},
+{q:"Vilken mening är rätt?",a:"Mein Bruder spielt Fußball.",wrong:["Mein Bruder Fußball spielt.","Spielt mein Bruder Fußball.","Fußball mein Bruder spielt."]},
+{q:"Vilken mening är rätt?",a:"Wir essen Brot.",wrong:["Wir Brot essen.","Essen wir Brot.","Brot wir essen."]},
+{q:"Vilken mening är rätt?",a:"Heute ist Dienstag.",wrong:["Heute Dienstag ist.","Ist heute Dienstag.","Dienstag heute ist."]}
+]);
+
+addMany("1-3","translation",[
+{q:"Översätt: Jag har en bror.",a:"Ich habe einen Bruder.",wrong:["Ich bin einen Bruder.","Ich habe ein Bruder.","Ich einen Bruder habe."]},
+{q:"Översätt: Min mamma heter Anna.",a:"Meine Mutter heißt Anna.",wrong:["Meine Mutter ist Anna heißt.","Meine Mutter heiße Anna.","Mutter meine heißt Anna."]},
+{q:"Översätt: Katten är liten.",a:"Die Katze ist klein.",wrong:["Der Katze ist klein.","Die Katze klein ist.","Die Katze sind klein."]},
+{q:"Översätt: Vi går till skolan.",a:"Wir gehen zur Schule.",wrong:["Wir geht zur Schule.","Wir zur Schule gehen.","Wir gehen die Schule."]},
+{q:"Översätt: Jag dricker vatten.",a:"Ich trinke Wasser.",wrong:["Ich trinken Wasser.","Ich Wasser trinke.","Ich esse Wasser."]},
+{q:"Översätt: Hunden är brun.",a:"Der Hund ist braun.",wrong:["Die Hund ist braun.","Der Hund braun ist.","Der Hund sind braun."]},
+{q:"Översätt: Jag läser en bok.",a:"Ich lese ein Buch.",wrong:["Ich liest ein Buch.","Ich ein Buch lese.","Ich lese eine Buch."]},
+{q:"Översätt: Vi spelar fotboll.",a:"Wir spielen Fußball.",wrong:["Wir spielt Fußball.","Wir Fußball spielen.","Wir spielen der Fußball."]},
+{q:"Översätt: Det är min syster.",a:"Das ist meine Schwester.",wrong:["Das sind meine Schwester.","Das ist mein Schwester.","Meine Schwester das ist."]},
+{q:"Översätt: Jag är tio år gammal.",a:"Ich bin zehn Jahre alt.",wrong:["Ich habe zehn Jahre alt.","Ich ist zehn Jahre alt.","Ich zehn Jahre alt bin."]}
+]);
+
+addMany("1-3","cloze",[
+{q:"Das ___ meine Schwester.",a:"ist",wrong:["bin","sind","haben"]},
+{q:"Wir ___ in Schweden.",a:"wohnen",wrong:["wohnt","wohne","wohnst"]},
+{q:"Ich ___ einen Apfel.",a:"esse",wrong:["isst","essen","esst"]},
+{q:"Du ___ Wasser.",a:"trinkst",wrong:["trinke","trinkt","trinken"]},
+{q:"Er ___ Fußball.",a:"spielt",wrong:["spiele","spielst","spielen"]},
+{q:"Meine Katze ist ___.",a:"klein",wrong:["trinken","Schule","zwei"]},
+{q:"Der Himmel ist ___.",a:"blau",wrong:["Brot","lesen","Hund"]},
+{q:"Ich gehe zur ___.",a:"Schule",wrong:["Milch","Katze","rot"]},
+{q:"Wir haben ___ Hund.",a:"einen",wrong:["eine","ein","einer"]},
+{q:"Das ist ___ Buch.",a:"mein",wrong:["meine","meinen","meiner"]}
+]);
+
+addMany("1-3","quiz",[
+{q:"Vad heter 'hej' på tyska?",a:"Hallo",wrong:["Danke","Bitte","Tschüss"]},
+{q:"Vad heter 'hejdå' på tyska?",a:"Tschüss",wrong:["Hallo","Danke","Guten Morgen"]},
+{q:"Vad heter 'ja' på tyska?",a:"ja",wrong:["nein","bitte","danke"]},
+{q:"Vad heter 'nej' på tyska?",a:"nein",wrong:["ja","gut","gern"]},
+{q:"Vilket ord betyder 'mamma'?",a:"Mutter",wrong:["Vater","Bruder","Oma"]},
+{q:"Vilket ord betyder 'skola'?",a:"Schule",wrong:["Haus","Katze","Brot"]},
+{q:"Vilken färg är 'grün'?",a:"grön",wrong:["gul","röd","blå"]},
+{q:"Vilket tal är 'acht'?",a:"8",wrong:["6","7","9"]},
+{q:"Vilket ord betyder 'bok'?",a:"Buch",wrong:["Stuhl","Hund","Milch"]},
+{q:"Vad betyder 'Gute Nacht'?",a:"God natt",wrong:["God morgon","Hej","Tack"]}
+]);
+
+/* ÅK 4–6 */
+addMany("4-6","vocab",vocabItems([
+["die Freizeit","fritiden"],["das Hobby","hobbyn"],["der Sportplatz","idrottsplatsen"],["die Mannschaft","laget"],
+["das Schwimmbad","simhallen"],["das Fahrrad","cykeln"],["der Ausflug","utflykten"],["die Reise","resan"],
+["der Bahnhof","järnvägsstationen"],["der Zug","tåget"],["die Fahrkarte","biljetten"],["der Flughafen","flygplatsen"],
+["die Stadt","staden"],["das Dorf","byn"],["die Straße","gatan"],["die Brücke","bron"],
+["das Geschäft","butiken"],["der Markt","marknaden"],["das Restaurant","restaurangen"],["die Speisekarte","menyn"],
+["das Frühstück","frukosten"],["das Mittagessen","lunchen"],["das Abendessen","middagen"],["das Getränk","drycken"],
+["das Gemüse","grönsakerna"],["das Obst","frukten"],["das Fleisch","köttet"],["der Reis","riset"],
+["das Wetter","vädret"],["die Sonne","solen"],["der Regen","regnet"],["der Schnee","snön"],
+["der Wind","vinden"],["die Wolke","molnet"],["heiß","het"],["kühl","sval"],
+["spannend","spännande"],["langweilig","tråkig"],["interessant","intressant"],["lustig","rolig"],
+["schwierig","svår"],["einfach","enkel"],["schnell","snabb"],["langsam","långsam"],
+["anfangen","börja"],["aufhören","sluta"],["besuchen","besöka"],["brauchen","behöva"],
+["finden","hitta/tycka"],["geben","ge"],["helfen","hjälpa"],["kaufen","köpa"],
+["kochen","laga mat"],["lernen","lära sig"],["machen","göra"],["nehmen","ta"],
+["sehen","se"],["sprechen","tala"],["treffen","träffa"],["vergessen","glömma"],
+["gestern","igår"],["heute","idag"],["morgen","imorgon"],["oft","ofta"],
+["manchmal","ibland"],["selten","sällan"],["immer","alltid"],["nie","aldrig"]
+]));
+
+addMany("4-6","grammar",[
+{q:"Perfekt: Ich ___ ein Buch gelesen.",a:"habe",wrong:["bin","hat","haben"]},
+{q:"Perfekt: Wir ___ nach Hause gegangen.",a:"sind",wrong:["haben","ist","seid"]},
+{q:"Perfekt: Er ___ Fußball gespielt.",a:"hat",wrong:["ist","habe","haben"]},
+{q:"Perfekt: Sie ___ nach Berlin gefahren.",a:"ist",wrong:["hat","habe","sind"]},
+{q:"Välj rätt modalverb: Ich ___ heute lernen.",a:"muss",wrong:["musst","müssen","müsst"]},
+{q:"Välj rätt: Wir ___ ins Kino gehen.",a:"wollen",wrong:["will","wollt","willst"]},
+{q:"Välj rätt: Du ___ gut schwimmen.",a:"kannst",wrong:["kann","können","könnt"]},
+{q:"Välj rätt: Er ___ länger schlafen.",a:"möchte",wrong:["möchten","möchtest","möchtet"]},
+{q:"Välj rätt ackusativ: Ich kaufe ___ Apfel.",a:"einen",wrong:["ein","einem","einer"]},
+{q:"Välj rätt ackusativ: Ich sehe ___ Frau.",a:"die",wrong:["der","den","dem"]},
+{q:"Välj rätt: Wir fahren mit ___ Bus.",a:"dem",wrong:["den","der","das"]},
+{q:"Välj rätt: Ich spreche mit ___ Lehrerin.",a:"der",wrong:["die","den","das"]},
+{q:"Välj rätt preposition: Ich fahre ___ Deutschland.",a:"nach",wrong:["zu","bei","aus"]},
+{q:"Välj rätt preposition: Ich komme ___ Schweden.",a:"aus",wrong:["nach","zu","bei"]},
+{q:"Välj rätt preposition: Ich bin ___ meinem Freund.",a:"bei",wrong:["nach","aus","zu"]},
+{q:"Välj rätt: Heute ___ ich keine Zeit.",a:"habe",wrong:["hat","hast","haben"]},
+{q:"Välj rätt: Meine Freunde ___ gern Musik.",a:"hören",wrong:["hört","höre","hörst"]},
+{q:"Välj rätt: Am Wochenende ___ wir Oma.",a:"besuchen",wrong:["besucht","besuche","besuchst"]},
+{q:"Vilken mening är korrekt?",a:"Ich stehe um sieben Uhr auf.",wrong:["Ich aufstehe um sieben Uhr.","Ich stehe auf um sieben Uhr.","Ich um sieben Uhr auf stehe."]},
+{q:"Vilken mening är korrekt?",a:"Er kauft im Supermarkt ein.",wrong:["Er einkauft im Supermarkt.","Er kauft ein im Supermarkt.","Er im Supermarkt einkauft."]}
+]);
+
+addMany("4-6","sentences",[
+{q:"Vilken mening är rätt?",a:"Gestern habe ich meine Oma besucht.",wrong:["Gestern ich habe meine Oma besucht.","Gestern habe meine Oma ich besucht.","Ich gestern meine Oma besucht habe."]},
+{q:"Vilken mening är rätt?",a:"Morgen fahren wir nach Hamburg.",wrong:["Morgen wir fahren nach Hamburg.","Wir morgen nach Hamburg fahren.","Fahren morgen wir nach Hamburg."]},
+{q:"Vilken mening är rätt?",a:"Am Abend sehe ich fern.",wrong:["Am Abend ich sehe fern.","Ich fernsehe am Abend.","Sehe fern ich am Abend."]},
+{q:"Vilken mening är rätt?",a:"Nach der Schule mache ich Hausaufgaben.",wrong:["Nach der Schule ich mache Hausaufgaben.","Ich Hausaufgaben mache nach der Schule.","Mache ich nach der Schule Hausaufgaben."]},
+{q:"Vilken mening är rätt?",a:"Mein Bruder kann sehr gut schwimmen.",wrong:["Mein Bruder sehr gut schwimmen kann.","Mein Bruder kann schwimmen sehr gut.","Kann mein Bruder sehr gut schwimmen."]},
+{q:"Vilken mening är rätt?",a:"Wir wollen heute Pizza essen.",wrong:["Wir heute Pizza essen wollen.","Wir wollen essen heute Pizza.","Heute wir wollen Pizza essen."]},
+{q:"Vilken mening är rätt?",a:"Im Sommer fahre ich gern Fahrrad.",wrong:["Im Sommer ich fahre gern Fahrrad.","Fahre im Sommer ich gern Fahrrad.","Ich Fahrrad fahre gern im Sommer."]},
+{q:"Vilken mening är rätt?",a:"Um acht Uhr beginnt die Schule.",wrong:["Um acht Uhr die Schule beginnt.","Beginnt um acht Uhr die Schule.","Die Schule um acht Uhr beginnt."]},
+{q:"Vilken mening är rätt?",a:"Meine Freundin wohnt in Stockholm.",wrong:["Meine Freundin in Stockholm wohnt.","Wohnt meine Freundin in Stockholm.","In Stockholm meine Freundin wohnt."]},
+{q:"Vilken mening är rätt?",a:"Heute ist das Wetter sehr schön.",wrong:["Heute das Wetter sehr schön ist.","Das Wetter heute sehr schön ist.","Ist heute das Wetter sehr schön."]}
+]);
+
+addMany("4-6","translation",[
+{q:"Översätt: Jag måste göra mina läxor.",a:"Ich muss meine Hausaufgaben machen.",wrong:["Ich mache muss meine Hausaufgaben.","Ich muss machen meine Hausaufgaben.","Ich müssen meine Hausaufgaben machen."]},
+{q:"Översätt: Vi åker till Berlin imorgon.",a:"Wir fahren morgen nach Berlin.",wrong:["Wir morgen fahren nach Berlin.","Wir fahren morgen zu Berlin.","Wir fahrt morgen nach Berlin."]},
+{q:"Översätt: Igår spelade jag fotboll.",a:"Gestern habe ich Fußball gespielt.",wrong:["Gestern bin ich Fußball gespielt.","Gestern ich habe Fußball gespielt.","Gestern habe ich Fußball spielen."]},
+{q:"Översätt: Min vän kan simma bra.",a:"Mein Freund kann gut schwimmen.",wrong:["Mein Freund gut schwimmen kann.","Mein Freund können gut schwimmen.","Mein Freund kann schwimmt gut."]},
+{q:"Översätt: Vi äter frukost klockan sju.",a:"Wir frühstücken um sieben Uhr.",wrong:["Wir frühstückt um sieben Uhr.","Wir um sieben Uhr frühstücken.","Wir essen Frühstück an sieben Uhr."]},
+{q:"Översätt: Jag går ofta på bio.",a:"Ich gehe oft ins Kino.",wrong:["Ich gehe oft im Kino.","Ich oft gehe ins Kino.","Ich gehe oft zum Kino hinein."]},
+{q:"Översätt: På vintern snöar det ofta.",a:"Im Winter schneit es oft.",wrong:["In Winter es schneit oft.","Im Winter schneien es oft.","Im Winter oft es schneit."]},
+{q:"Översätt: Vi träffar våra vänner på lördag.",a:"Wir treffen am Samstag unsere Freunde.",wrong:["Wir trifft am Samstag unsere Freunde.","Am Samstag wir treffen unsere Freunde.","Wir treffen unsere Freunde in Samstag."]},
+{q:"Översätt: Jag tycker att boken är spännande.",a:"Ich finde das Buch spannend.",wrong:["Ich finde spannend das Buch.","Ich finden das Buch spannend.","Ich meine das Buch spannend ist."]},
+{q:"Översätt: Kan du hjälpa mig?",a:"Kannst du mir helfen?",wrong:["Kann du mich helfen?","Kannst du mich helfen?","Du kannst mir helfen?"]}
+]);
+
+addMany("4-6","cloze",[
+{q:"Gestern ___ wir im Park gespielt.",a:"haben",wrong:["sind","hat","habt"]},
+{q:"Meine Schwester ___ nach Hamburg gefahren.",a:"ist",wrong:["hat","haben","bin"]},
+{q:"Ich ___ heute länger schlafen.",a:"möchte",wrong:["möchten","möchtet","möchtest"]},
+{q:"Du ___ sehr gut Deutsch sprechen.",a:"kannst",wrong:["kann","können","könnt"]},
+{q:"Wir fahren ___ dem Bus.",a:"mit",wrong:["nach","aus","zu"]},
+{q:"Ich komme ___ Schweden.",a:"aus",wrong:["nach","bei","mit"]},
+{q:"Am Montag ___ die Schule um acht Uhr.",a:"beginnt",wrong:["beginnen","beginne","beginnst"]},
+{q:"Nachmittags ___ ich meine Freunde.",a:"treffe",wrong:["trifft","treffen","trefft"]},
+{q:"Im Sommer ist es oft ___.",a:"warm",wrong:["Schnee","regnen","Winter"]},
+{q:"Ich kaufe ___ Banane.",a:"eine",wrong:["einen","ein","einem"]}
+]);
+
+addMany("4-6","quiz",[
+{q:"Vilken flod rinner genom Köln?",a:"Rhein",wrong:["Donau","Elbe","Oder"]},
+{q:"Vilken högtid firas med en Adventskranz?",a:"Advent",wrong:["Ostern","Silvester","Karneval"]},
+{q:"Vilket land har tyska som officiellt språk?",a:"Österrike",wrong:["Spanien","Portugal","Finland"]},
+{q:"Vad heter 'tågstation' på tyska?",a:"Bahnhof",wrong:["Flughafen","Markt","Brücke"]},
+{q:"Vad betyder 'Wie spät ist es?'",a:"Hur mycket är klockan?",wrong:["Hur mår du?","Var bor du?","Vad kostar det?"]},
+{q:"Vilket ord är ett modalverb?",a:"können",wrong:["spielen","lernen","wohnen"]},
+{q:"Vad heter Tysklands valuta?",a:"Euro",wrong:["Krona","Franc","Pund"]},
+{q:"Vilken stad är känd för Oktoberfest?",a:"München",wrong:["Bremen","Dresden","Hannover"]},
+{q:"Vad betyder 'Es regnet'?",a:"Det regnar",wrong:["Det snöar","Det blåser","Det är varmt"]},
+{q:"Vilken artikel hör till 'Mädchen'?",a:"das",wrong:["der","die","den"]}
+]);
+
+/* ÅK 7–9 */
+addMany("7-9","vocab",vocabItems([
+["die Ausbildung","utbildningen"],["die Bewerbung","ansökan"],["der Beruf","yrket"],["die Erfahrung","erfarenheten"],
+["die Zukunft","framtiden"],["die Gesellschaft","samhället"],["die Verantwortung","ansvaret"],["die Möglichkeit","möjligheten"],
+["die Entscheidung","beslutet"],["die Herausforderung","utmaningen"],["die Lösung","lösningen"],["der Unterschied","skillnaden"],
+["die Gemeinsamkeit","likheten"],["die Voraussetzung","förutsättningen"],["die Entwicklung","utvecklingen"],["die Forschung","forskningen"],
+["die Nachricht","nyheten/meddelandet"],["die Medien","medierna"],["die Werbung","reklamen"],["die Wahrheit","sanningen"],
+["die Gesundheit","hälsan"],["die Ernährung","kosten/näringen"],["die Bewegung","rörelsen/motionen"],["die Gewohnheit","vanan"],
+["der Klimawandel","klimatförändringen"],["die Nachhaltigkeit","hållbarheten"],["der Verbrauch","förbrukningen"],["der Müll","soporna"],
+["die Energie","energin"],["die Ressource","resursen"],["die Demokratie","demokratin"],["die Freiheit","friheten"],
+["das Gesetz","lagen"],["die Grenze","gränsen"],["die Geschichte","historien"],["die Erinnerung","minnet"],
+["überzeugen","övertyga"],["begründen","motivera"],["erklären","förklara"],["vergleichen","jämföra"],
+["beschreiben","beskriva"],["diskutieren","diskutera"],["zustimmen","hålla med"],["ablehnen","avvisa"],
+["vermeiden","undvika"],["verbessern","förbättra"],["verändern","förändra"],["erreichen","uppnå"],
+["wahrscheinlich","sannolikt"],["unterschiedlich","olika"],["notwendig","nödvändig"],["möglich","möjlig"],
+["verantwortlich","ansvarig"],["selbstständig","självständig"],["zufrieden","nöjd"],["enttäuscht","besviken"],
+["trotzdem","trots det"],["deshalb","därför"],["außerdem","dessutom"],["allerdings","dock"],
+["einerseits","å ena sidan"],["andererseits","å andra sidan"],["während","medan"],["obwohl","fastän"]
+]));
+
+addMany("7-9","grammar",[
+{q:"Dativ: Ich spreche mit ___ Lehrer.",a:"dem",wrong:["den","der","des"]},
+{q:"Dativ plural: Ich fahre mit ___ Freunden.",a:"den",wrong:["die","der","des"]},
+{q:"Genitiv: Das Auto ___ Mannes ist neu.",a:"des",wrong:["der","dem","den"]},
+{q:"Relativsats: Das ist der Mann, ___ hier arbeitet.",a:"der",wrong:["den","dem","das"]},
+{q:"Relativsats: Das ist das Buch, ___ ich lese.",a:"das",wrong:["der","dem","den"]},
+{q:"Konjunktion: Ich bleibe zu Hause, ___ ich krank bin.",a:"weil",wrong:["denn dass","obwohl dass","wenn weil"]},
+{q:"Konjunktion: ___ es regnet, gehen wir spazieren.",a:"Obwohl",wrong:["Weil","Dass","Denn"]},
+{q:"Konjunktion: Ich weiß, ___ er heute kommt.",a:"dass",wrong:["weil","denn","obwohl"]},
+{q:"Infinitiv mit zu: Ich versuche, mehr ___.",a:"zu lernen",wrong:["lernen zu","gelernt zu","lerne zu"]},
+{q:"Konjunktiv II: Ich ___ gern nach Berlin reisen.",a:"würde",wrong:["werde","wurde","war"]},
+{q:"Konjunktiv II: Wenn ich Zeit hätte, ___ ich mehr lesen.",a:"würde",wrong:["werde","wurde","bin"]},
+{q:"Passiv: Das Haus ___ 1990 gebaut.",a:"wurde",wrong:["hat","ist","würde"]},
+{q:"Passiv: Die Aufgaben ___ kontrolliert.",a:"werden",wrong:["haben","sind","würden"]},
+{q:"Perfekt: Ich ___ gestern früh aufgestanden.",a:"bin",wrong:["habe","hat","war"]},
+{q:"Plusquamperfekt: Nachdem ich gegessen hatte, ___ ich spazieren.",a:"ging",wrong:["gehe","bin gegangen","gegangen"]},
+{q:"Preposition: Ich interessiere mich ___ Politik.",a:"für",wrong:["an","mit","bei"]},
+{q:"Preposition: Er wartet ___ den Bus.",a:"auf",wrong:["für","an","bei"]},
+{q:"Preposition: Wir sprechen ___ das Problem.",a:"über",wrong:["auf","mit","aus"]},
+{q:"Adjektivändelse: ein ___ Buch",a:"interessantes",wrong:["interessante","interessanter","interessanten"]},
+{q:"Adjektivändelse: der ___ Mann",a:"alte",wrong:["alter","alten","altes"]},
+{q:"Adjektivändelse: mit einem ___ Freund",a:"guten",wrong:["guter","gute","gutes"]},
+{q:"Ordföljd: Morgen ___ ich wahrscheinlich zu Hause bleiben.",a:"werde",wrong:["ich werde","bleiben werde","werde bleiben ich"]},
+{q:"Indirekt fråga: Weißt du, wann der Zug ___?",a:"kommt",wrong:["kommt er","er kommt","kommen"]},
+{q:"Bisats: Wenn ich mehr Geld ___, würde ich reisen.",a:"hätte",wrong:["habe","hatte","haben"]},
+{q:"Bisats: Obwohl er müde ___, arbeitet er weiter.",a:"ist",wrong:["sein","war ist","ist er"]}
+]);
+
+addMany("7-9","sentences",[
+{q:"Vilken mening är korrekt?",a:"Obwohl ich müde bin, mache ich meine Hausaufgaben.",wrong:["Obwohl ich bin müde, mache ich meine Hausaufgaben.","Obwohl ich müde bin, ich mache meine Hausaufgaben.","Ich obwohl müde bin mache meine Hausaufgaben."]},
+{q:"Vilken mening är korrekt?",a:"Wenn ich mehr Zeit hätte, würde ich öfter lesen.",wrong:["Wenn ich hätte mehr Zeit, würde ich öfter lesen.","Wenn ich mehr Zeit hätte, ich würde öfter lesen.","Wenn ich mehr Zeit habe, würde ich öfter gelesen."]},
+{q:"Vilken mening är korrekt?",a:"Ich glaube, dass soziale Medien Vorteile haben.",wrong:["Ich glaube, dass soziale Medien haben Vorteile.","Ich glaube, soziale Medien dass Vorteile haben.","Ich glaube dass haben soziale Medien Vorteile."]},
+{q:"Vilken mening är korrekt?",a:"Meiner Meinung nach sollte man weniger Plastik benutzen.",wrong:["Nach meiner Meinung man sollte weniger Plastik benutzen.","Meiner Meinung sollte nach man weniger Plastik benutzen.","Man meiner Meinung nach sollte weniger Plastik benutzen."]},
+{q:"Vilken mening är korrekt?",a:"Nachdem ich gegessen hatte, ging ich spazieren.",wrong:["Nachdem ich hatte gegessen, ging ich spazieren.","Nachdem ich gegessen hatte, ich ging spazieren.","Nachdem gegessen ich hatte, ging ich spazieren."]},
+{q:"Vilken mening är korrekt?",a:"Das Buch, das ich lese, ist sehr spannend.",wrong:["Das Buch, das ich lese ist, sehr spannend.","Das Buch, ich das lese, ist sehr spannend.","Das Buch, das ich lese, sehr spannend ist."]},
+{q:"Vilken mening är korrekt?",a:"Einerseits ist das Internet praktisch, andererseits kann es stressen.",wrong:["Einerseits das Internet ist praktisch, andererseits es kann stressen.","Das Internet einerseits praktisch ist, andererseits kann es stressen.","Einerseits ist praktisch das Internet, andererseits stressen kann es."]},
+{q:"Vilken mening är korrekt?",a:"Ich interessiere mich besonders für Geschichte.",wrong:["Ich interessiere besonders mich für Geschichte.","Ich interessiere mich für besonders Geschichte.","Besonders ich interessiere mich für Geschichte."]},
+{q:"Vilken mening är korrekt?",a:"Viele Jugendliche versuchen, weniger Zeit am Handy zu verbringen.",wrong:["Viele Jugendliche versuchen, weniger Zeit am Handy verbringen.","Viele Jugendliche versuchen weniger, am Handy Zeit zu verbringen.","Viele Jugendliche versuchen, zu verbringen weniger Zeit am Handy."]},
+{q:"Vilken mening är korrekt?",a:"Die Umwelt kann geschützt werden, wenn alle mithelfen.",wrong:["Die Umwelt kann schützen werden, wenn alle mithelfen.","Die Umwelt kann geschützt, wenn alle helfen mit.","Geschützt kann die Umwelt werden wenn alle mithelfen."]}
+]);
+
+addMany("7-9","translation",[
+{q:"Översätt: Jag tycker att skolan borde börja senare.",a:"Ich finde, dass die Schule später beginnen sollte.",wrong:["Ich finde, die Schule sollte dass später beginnen.","Ich denke dass sollte die Schule später beginnt.","Ich finde, dass die Schule später beginnen sollt."]},
+{q:"Översätt: Trots att det regnade gick vi ut.",a:"Obwohl es regnete, gingen wir raus.",wrong:["Obwohl es regnete, wir gingen raus.","Weil es regnete, gingen wir raus.","Obwohl regnete es, gingen raus wir."]},
+{q:"Översätt: Om jag hade mer tid skulle jag träna mer.",a:"Wenn ich mehr Zeit hätte, würde ich mehr trainieren.",wrong:["Wenn ich mehr Zeit habe, würde ich mehr trainieren.","Wenn ich hätte mehr Zeit, ich würde mehr trainieren.","Wenn ich mehr Zeit hätte, werde ich mehr trainieren."]},
+{q:"Översätt: Jag är intresserad av historia och politik.",a:"Ich interessiere mich für Geschichte und Politik.",wrong:["Ich interessiere mich an Geschichte und Politik.","Ich bin interessiert für Geschichte und Politik.","Ich interessiere für mich Geschichte und Politik."]},
+{q:"Översätt: Det är viktigt att skydda miljön.",a:"Es ist wichtig, die Umwelt zu schützen.",wrong:["Es ist wichtig, zu schützen die Umwelt.","Es ist wichtig, die Umwelt schützen.","Es wichtig ist, die Umwelt zu schützen."]},
+{q:"Översätt: Många ungdomar använder sociala medier varje dag.",a:"Viele Jugendliche nutzen jeden Tag soziale Medien.",wrong:["Viele Jugendliche nutzt jeden Tag soziale Medien.","Viele Jugendliche soziale Medien jeden Tag nutzen.","Viele Jugendliche benutzen soziale Medien jeden Tage."]},
+{q:"Översätt: Å ena sidan är bilen praktisk, å andra sidan är den dyr.",a:"Einerseits ist das Auto praktisch, andererseits ist es teuer.",wrong:["Einerseits das Auto ist praktisch, andererseits es ist teuer.","Auf einer Seite ist das Auto praktisch, auf anderer teuer.","Einerseits ist praktisch das Auto, andererseits teuer es ist."]},
+{q:"Översätt: Jag försöker att förbättra min tyska.",a:"Ich versuche, mein Deutsch zu verbessern.",wrong:["Ich versuche, zu verbessern mein Deutsch.","Ich versuche mein Deutsch verbessern.","Ich versuche, meinem Deutsch zu verbessern."]},
+{q:"Översätt: Boken som jag läser handlar om Berlin.",a:"Das Buch, das ich lese, handelt von Berlin.",wrong:["Das Buch, ich das lese, handelt von Berlin.","Das Buch, das ich lese, handelt über Berlin.","Das Buch das ich lese handelt, von Berlin."]},
+{q:"Översätt: Vi väntar på tåget sedan tjugo minuter.",a:"Wir warten seit zwanzig Minuten auf den Zug.",wrong:["Wir warten für zwanzig Minuten auf den Zug.","Wir warten seit zwanzig Minuten für den Zug.","Seit zwanzig Minuten wir warten auf den Zug."]}
+]);
+
+addMany("7-9","cloze",[
+{q:"Ich glaube, ___ er heute keine Zeit hat.",a:"dass",wrong:["weil","obwohl","denn"]},
+{q:"___ es kalt ist, gehe ich joggen.",a:"Obwohl",wrong:["Weil","Dass","Denn"]},
+{q:"Wenn ich reich wäre, ___ ich viel reisen.",a:"würde",wrong:["werde","wurde","bin"]},
+{q:"Das ist die Frau, ___ mir geholfen hat.",a:"die",wrong:["der","den","dem"]},
+{q:"Ich warte ___ den Bus.",a:"auf",wrong:["für","über","mit"]},
+{q:"Wir sprechen ___ unsere Zukunft.",a:"über",wrong:["auf","aus","bei"]},
+{q:"Ich versuche, weniger Zucker ___.",a:"zu essen",wrong:["essen zu","gegessen zu","esse zu"]},
+{q:"Das Haus ___ im Jahr 2005 gebaut.",a:"wurde",wrong:["hat","ist","würde"]},
+{q:"Nachdem wir gegessen hatten, ___ wir nach Hause.",a:"gingen",wrong:["gehen","gegangen","sind"]},
+{q:"Ein ___ Problem braucht eine gute Lösung.",a:"schwieriges",wrong:["schwierige","schwieriger","schwierigen"]}
+]);
+
+addMany("7-9","quiz",[
+{q:"In welchem Jahr fiel die Berliner Mauer?",a:"1989",wrong:["1975","1995","2001"]},
+{q:"Welche Stadt war Hauptstadt der Bundesrepublik vor Berlin?",a:"Bonn",wrong:["Hamburg","Leipzig","Köln"]},
+{q:"Was ist der Bundestag?",a:"Das deutsche Parlament",wrong:["Ein Bundesgericht","Eine Universität","Eine Zeitung"]},
+{q:"Welches Nachbarland Deutschlands spricht ebenfalls Deutsch?",a:"Österreich",wrong:["Spanien","Kroatien","Ungarn"]},
+{q:"Was bedeutet 'nachhaltig'?",a:"hållbar",wrong:["tillfällig","farlig","slumpmässig"]},
+{q:"Welche Konjunktion leitet einen Gegensatz ein?",a:"obwohl",wrong:["weil","dass","wenn"]},
+{q:"Was ist ein Vorteil öffentlicher Verkehrsmittel?",a:"Sie können den Verkehr und Emissionen reduzieren.",wrong:["Sie brauchen immer mehr Parkplätze.","Sie fahren nur nachts.","Sie sind immer kostenlos."]},
+{q:"Welcher Begriff gehört zur Demokratie?",a:"Wahlen",wrong:["Zensur","Diktatur","Verbot aller Parteien"]},
+{q:"Welche Stadt liegt an der Elbe?",a:"Hamburg",wrong:["München","Stuttgart","Düsseldorf"]},
+{q:"Was bedeutet 'einerseits ... andererseits'?",a:"å ena sidan ... å andra sidan",wrong:["först ... sedan","ibland ... aldrig","här ... där"]}
+]);
+
+/* fler lästexter: en väljs slumpmässigt per nivå */
+const readingBanks = {
+"1-3":[
+{title:"In der Schule",text:"Ben geht jeden Morgen zur Schule. Seine Lehrerin heißt Frau Klein. Ben mag Deutsch und Sport. In der Pause spielt er mit Paul Fußball. Um zwei Uhr geht er nach Hause.",questions:[
+{q:"Wie heißt Bens Lehrerin?",options:["Frau Klein","Frau Müller","Frau Braun"],a:"Frau Klein"},
+{q:"Was spielt Ben in der Pause?",options:["Fußball","Tennis","Schach"],a:"Fußball"}]},
+{title:"Mein Haustier",text:"Lina hat einen kleinen Hund. Er heißt Max und ist braun. Max spielt gern im Garten. Am Abend schläft er in seinem Korb.",questions:[
+{q:"Wie heißt der Hund?",options:["Max","Leo","Ben"],a:"Max"},
+{q:"Welche Farbe hat Max?",options:["braun","schwarz","weiß"],a:"braun"}]}
+],
+"4-6":[
+{title:"Ein Tag am See",text:"Am Sonntag fährt Jonas mit seiner Familie an einen See. Sie nehmen Brote, Obst und Wasser mit. Jonas schwimmt mit seiner Schwester. Später spielen sie Karten. Am Abend sind alle müde, aber zufrieden.",questions:[
+{q:"Was nimmt die Familie mit?",options:["Brote, Obst und Wasser","Nur Süßigkeiten","Bücher und Computer"],a:"Brote, Obst und Wasser"},
+{q:"Was macht Jonas im See?",options:["Er schwimmt.","Er angelt.","Er schläft."],a:"Er schwimmt."}]},
+{title:"Mein neues Hobby",text:"Sara hat vor zwei Monaten mit dem Klettern angefangen. Jeden Mittwoch trainiert sie in einer Kletterhalle. Am Anfang hatte sie ein bisschen Angst, aber jetzt macht es ihr großen Spaß. Sie möchte im Sommer draußen klettern.",questions:[
+{q:"Wann trainiert Sara?",options:["Jeden Mittwoch","Jeden Montag","Nur im Sommer"],a:"Jeden Mittwoch"},
+{q:"Wie fühlt sie sich jetzt beim Klettern?",options:["Es macht ihr großen Spaß.","Sie hat immer große Angst.","Sie findet es langweilig."],a:"Es macht ihr großen Spaß."}]}
+],
+"7-9":[
+{title:"Soll die Schule später beginnen?",text:"Viele Jugendliche schlafen zu wenig. Einige Forschende argumentieren deshalb, dass der Unterricht für ältere Schülerinnen und Schüler später beginnen sollte. Befürworter erwarten bessere Konzentration und weniger Müdigkeit. Kritiker weisen jedoch darauf hin, dass ein späterer Schulschluss Freizeit, Sport und Familienalltag erschweren könnte.",questions:[
+{q:"Welchen Vorteil nennen Befürworter?",options:["Bessere Konzentration","Mehr Hausaufgaben","Längere Ferien"],a:"Bessere Konzentration"},
+{q:"Welches Problem nennen Kritiker?",options:["Ein späterer Schulschluss könnte den Alltag erschweren.","Die Schule würde zu früh enden.","Es gäbe weniger Unterrichtsfächer."],a:"Ein späterer Schulschluss könnte den Alltag erschweren."}]},
+{title:"Nachhaltiger Konsum",text:"Immer mehr Menschen überlegen, wie sie im Alltag nachhaltiger konsumieren können. Dazu gehört, Produkte länger zu benutzen, Dinge zu reparieren und weniger unnötig zu kaufen. Auch Secondhand-Angebote werden beliebter. Gleichzeitig ist nachhaltiger Konsum nicht immer einfach, weil umweltfreundliche Produkte teilweise teurer sind.",questions:[
+{q:"Was gehört laut Text zu nachhaltigem Konsum?",options:["Dinge länger benutzen und reparieren","Jede Woche neue Produkte kaufen","Nur online einkaufen"],a:"Dinge länger benutzen und reparieren"},
+{q:"Warum ist nachhaltiger Konsum manchmal schwierig?",options:["Umweltfreundliche Produkte können teurer sein.","Secondhand ist überall verboten.","Produkte halten immer zu lange."],a:"Umweltfreundliche Produkte können teurer sein."}]}
+]};
+
+Object.keys(readingBanks).forEach(g=>{
+  // ursprünglichen Text plus Zusatztexte zu einer Bank machen
+  const original=readings[g];
+  readingBanks[g].unshift(original);
+});
+
+/* Ersetze läsfunktionen så att olika texter kommer varje gång */
+let activeReading=null;
+function openReading(){
+  hideAll();document.getElementById("reading").classList.remove("hidden");
+  document.getElementById("readingGrade").textContent="Årskurs "+state.grade.replace("-", "–");
+  const bank=readingBanks[state.grade];
+  activeReading=bank[Math.floor(Math.random()*bank.length)];
+  const r=activeReading;
+  document.getElementById("readingContent").innerHTML=`
+    <h3>${r.title}</h3><p>${r.text}</p>
+    ${r.questions.map((x,i)=>`<label>${i+1}. ${x.q}</label><select id="rq${i}">
+      <option value="">Välj svar</option>${x.options.map(o=>`<option>${o}</option>`).join("")}
+    </select>`).join("")}
+    <br><br><button onclick="checkReading()">Kontrollera</button>
+    <button class="secondary" onclick="openReading()">Ny text</button>
+    <p id="readingFeedback"></p>`;
+}
+function checkReading(){
+  const r=activeReading || readings[state.grade];
+  let correct=0;
+  r.questions.forEach((x,i)=>{if(document.getElementById("rq"+i).value===x.a)correct++});
+  state.attempts+=r.questions.length;state.correct+=correct;state.xp+=correct*10;saveState();
+  document.getElementById("readingFeedback").textContent=
+    correct===r.questions.length?`✅ Alla rätt! +${correct*10} XP`:`Du fick ${correct} av ${r.questions.length} rätt.`;
+}
+
+/* Visa mängden innehåll på startsidan */
+function exerciseCount(grade){
+  return ["vocab","grammar","sentences","translation","cloze","quiz"]
+    .reduce((n,t)=>n+(data[grade][t]||[]).length,0);
+}
+function updateContentCount(){
+  const total=exerciseCount(state.grade);
+  const gradeDesc=document.getElementById("gradeDescription");
+  if(gradeDesc){
+    const base=descriptions[state.grade].desc;
+    gradeDesc.textContent=`${base} ${total}+ interaktiva övningar finns på denna nivå.`;
+  }
+}
+const oldSetGrade=setGrade;
+setGrade=function(g){ oldSetGrade(g); updateContentCount(); };
+
+let state = JSON.parse(localStorage.getItem("dw_state_v2") || '{"xp":0,"correct":0,"attempts":0,"streak":0,"lastDay":"","grade":"1-3"}');
+let current=[], currentIndex=0, locked=false;
+
+function saveState(){
+  localStorage.setItem("dw_state_v2",JSON.stringify(state));
+  updateHeader();
+}
+function updateHeader(){
+  document.getElementById("xp").textContent=state.xp;
+  document.getElementById("streak").textContent=state.streak;
+  document.getElementById("level").textContent=Math.floor(state.xp/100)+1;
+  document.getElementById("gradeDisplay").textContent=state.grade.replace("-", "–");
+}
+function updateStreak(){
+  const today=new Date().toISOString().slice(0,10);
+  if(state.lastDay!==today){
+    if(state.lastDay){
+      const diff=(new Date(today)-new Date(state.lastDay))/86400000;
+      state.streak=diff===1?state.streak+1:1;
+    }else state.streak=1;
+    state.lastDay=today; saveState();
+  }
+}
+function setGrade(g){
+  state.grade=g; saveState();
+  document.querySelectorAll(".level-card").forEach(x=>x.classList.toggle("active",x.dataset.grade===g));
+  const d=descriptions[g];
+  document.getElementById("gradeHeadline").textContent=d.headline;
+  document.getElementById("gradeDescription").textContent=d.desc;
+  document.getElementById("gradeTags").innerHTML=d.tags.map(t=>`<span class="badge">${t}</span>`).join("");
+}
+function hideAll(){
+  ["home","practice","reading","stats","teacher"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+}
+function openSection(id){
+  hideAll(); document.getElementById(id).classList.remove("hidden");
+  if(id==="stats")renderStats();
+  if(id==="teacher"){document.getElementById("customGrade").value=state.grade;renderCustom();}
+}
+function goHome(){hideAll();document.getElementById("home").classList.remove("hidden");setGrade(state.grade);}
+function getCustom(type){
+  const all=JSON.parse(localStorage.getItem("dw_custom_v2")||"[]");
+  return all.filter(x=>x.type===type && x.grade===state.grade).map(x=>({q:x.q,a:x.a,wrong:x.wrong}));
+}
+function startModule(type){
+  const titles={vocab:"🧠 Ordförråd",grammar:"🧩 Grammatik",sentences:"🧱 Meningsbyggnad",translation:"🔁 Översättning",cloze:"✍️ Fyll i luckan",quiz:"🏆 Quiz"};
+  current=[...(data[state.grade][type]||[]),...getCustom(type)].sort(()=>Math.random()-.5);
+  currentIndex=0; locked=false;
+  hideAll();document.getElementById("practice").classList.remove("hidden");
+  document.getElementById("moduleTitle").textContent=titles[type]||"Övning";
+  document.getElementById("practiceGrade").textContent="Årskurs "+state.grade.replace("-", "–");
+  renderQuestion();
+}
+function renderQuestion(){
+  const box=document.getElementById("questionBox");
+  box.innerHTML="";
+  if(currentIndex>=current.length){
+    const h=document.createElement("h3");
+    h.textContent="🎉 Klart!";
+    const p=document.createElement("p");
+    p.textContent="Du har avslutat övningen.";
+    const b=document.createElement("button");
+    b.textContent="Till startsidan";
+    b.addEventListener("click",goHome);
+    box.append(h,p,b);
+    document.getElementById("progressBar").style.width="100%";
+    document.getElementById("counter").textContent="";
+    return;
+  }
+
+  const item=current[currentIndex];
+  const opts=[item.a,...item.wrong].sort(()=>Math.random()-.5);
+
+  document.getElementById("counter").textContent=`Fråga ${currentIndex+1} av ${current.length}`;
+  document.getElementById("progressBar").style.width=(currentIndex/current.length*100)+"%";
+
+  const q=document.createElement("div");
+  q.className="question";
+  q.textContent=item.q;
+
+  const answers=document.createElement("div");
+  answers.className="answers";
+
+  opts.forEach(option=>{
+    const b=document.createElement("button");
+    b.className="answer";
+    b.textContent=option;
+    b.addEventListener("click",()=>answer(b,option,item.a));
+    answers.appendChild(b);
+  });
+
+  const feedback=document.createElement("p");
+  feedback.id="feedback";
+
+  box.append(q,answers,feedback);
+  locked=false;
+}
+function answer(btn,selected,correct){
+  if(locked)return;locked=true;state.attempts++;
+  const feedback=document.getElementById("feedback");
+  if(selected===correct){
+    btn.classList.add("correct");state.correct++;state.xp+=10;feedback.textContent="✅ Rätt! +10 XP";
+  }else{
+    btn.classList.add("wrong");
+    [...document.querySelectorAll(".answer")].forEach(b=>{if(b.textContent===correct)b.classList.add("correct")});
+    feedback.textContent="❌ Inte riktigt. Rätt svar: "+correct;
+  }
+  saveState();setTimeout(()=>{currentIndex++;renderQuestion()},1050);
+}
+function openReading(){
+  hideAll();document.getElementById("reading").classList.remove("hidden");
+  document.getElementById("readingGrade").textContent="Årskurs "+state.grade.replace("-", "–");
+  const r=readings[state.grade];
+  document.getElementById("readingContent").innerHTML=`
+    <h3>${r.title}</h3><p>${r.text}</p>
+    ${r.questions.map((x,i)=>`<label>${i+1}. ${x.q}</label><select id="rq${i}">
+      <option value="">Välj svar</option>${x.options.map(o=>`<option>${o}</option>`).join("")}
+    </select>`).join("")}
+    <br><br><button onclick="checkReading()">Kontrollera</button><p id="readingFeedback"></p>`;
+}
+function checkReading(){
+  const r=readings[state.grade];
+  let correct=0;
+  r.questions.forEach((x,i)=>{if(document.getElementById("rq"+i).value===x.a)correct++});
+  state.attempts+=r.questions.length;state.correct+=correct;state.xp+=correct*10;saveState();
+  document.getElementById("readingFeedback").textContent=correct===r.questions.length?`✅ Alla rätt! +${correct*10} XP`:`Du fick ${correct} av ${r.questions.length} rätt.`;
+}
+function renderStats(){
+  document.getElementById("statXp").textContent=state.xp;
+  document.getElementById("statCorrect").textContent=state.correct;
+  document.getElementById("statAttempts").textContent=state.attempts;
+  const rate=state.attempts?Math.round(state.correct/state.attempts*100):0;
+  document.getElementById("statRate").textContent=rate+"%";
+  document.getElementById("overallProgress").style.width=(state.xp%100)+"%";
+  const badges=[];
+  if(state.xp>=50)badges.push("🌟 50 XP");
+  if(state.xp>=100)badges.push("🏅 Nivå 2");
+  if(state.xp>=250)badges.push("🚀 250 XP");
+  if(state.correct>=20)badges.push("🎯 20 rätt");
+  document.getElementById("earnedBadges").innerHTML=badges.length?"<h3>Badges</h3>"+badges.map(b=>`<span class="badge">${b}</span>`).join(""):"";
+}
+function addCustom(){
+  const grade=document.getElementById("customGrade").value;
+  const type=document.getElementById("customType").value;
+  const q=document.getElementById("customQ").value.trim();
+  const a=document.getElementById("customA").value.trim();
+  const wrong=document.getElementById("customWrong").value.split(",").map(x=>x.trim()).filter(Boolean);
+  if(!q||!a||wrong.length<1){document.getElementById("teacherMsg").textContent="Fyll i fråga, rätt svar och minst ett fel svar.";return}
+  const all=JSON.parse(localStorage.getItem("dw_custom_v2")||"[]");
+  all.push({grade,type,q,a,wrong});localStorage.setItem("dw_custom_v2",JSON.stringify(all));
+  document.getElementById("teacherMsg").textContent="✅ Frågan sparades.";
+  document.getElementById("customQ").value="";document.getElementById("customA").value="";document.getElementById("customWrong").value="";
+  renderCustom();
+}
+function resetCustom(){
+  if(confirm("Vill du radera alla egna frågor?")){
+    localStorage.removeItem("dw_custom_v2");renderCustom();
+  }
+}
+function renderCustom(){
+  const all=JSON.parse(localStorage.getItem("dw_custom_v2")||"[]");
+  const el=document.getElementById("customList");
+  if(!all.length){el.innerHTML='<p class="small">Inga egna frågor ännu.</p>';return}
+  el.innerHTML="<table><tr><th>Åk</th><th>Typ</th><th>Fråga</th><th>Svar</th></tr>"+
+    all.map(x=>`<tr><td>${x.grade.replace("-", "–")}</td><td>${x.type}</td><td>${x.q}</td><td>${x.a}</td></tr>`).join("")+"</table>";
+}
+updateStreak();updateHeader();setGrade(state.grade);
+</script>
+</body>
+</html>
